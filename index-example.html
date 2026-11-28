@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنيو الإلكتروني</title>
+  <!-- ربط ملف الـ PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#111827" />
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; }
+    #installAppBtn {
+      display: none;
+      background: #111827;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #iosInstallBanner {
+      display: none;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- زرار التثبيت للأندرويد -->
+  <button id="installAppBtn">📲 تثبيت المنيو كتطبيق</button>
+
+  <!-- تنبيه التثبيت لمستخدمي آيفون -->
+  <div id="iosInstallBanner">
+    لتثبيت المنيو على هاتفك: اضغط على زر <strong>مشاركة (Share)</strong> بالأسفل ثم اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.
+  </div>
+
+  <script type="module">
+    import { initPWAInstall } from './pwa-install.js';
+    initPWAInstall('installAppBtn', 'iosInstallBanner');
+  </script>
+</body>
+</html>
