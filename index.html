@@ -1977,6 +1977,13 @@
       root.innerHTML = html;
     }
 
+    // Expose module-scoped state and helpers used by inline HTML onclick handlers.
+    // Without these bindings, clicks such as payment selection fail because this
+    // application runs as an ES module (module scope is not the global scope).
+    window.state = state;
+    window.render = render;
+    window.saveData = saveData;
+
     window.installMenuApp = async () => {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
